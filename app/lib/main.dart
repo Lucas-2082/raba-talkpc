@@ -1,4 +1,4 @@
-// PC Voice — talk to Gemini Live by voice; when real PC work is needed,
+// RABA TalkPC — talk to Gemini Live by voice; when real PC work is needed,
 // Gemini calls the `ask_pc` tool and the PC agent (Claude Code or Gemini CLI) does it.
 //
 // mic (16 kHz PCM) -> Gemini Live (WebSocket) -> voice (24 kHz PCM) playback.
@@ -350,7 +350,7 @@ class _LivePageState extends State<LivePage> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('PC Voice'), actions: [
+      appBar: AppBar(title: const Text('라바 톡PC'), actions: [
         IconButton(onPressed: _openSettings, icon: const Icon(Icons.settings), tooltip: '설정'),
         Padding(
           padding: const EdgeInsets.only(right: 8),

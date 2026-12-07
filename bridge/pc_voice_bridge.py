@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PC Voice bridge — lets the phone app hand work to an AI agent running on this PC.
+"""RABA TalkPC bridge — lets the phone app hand work to an AI agent running on this PC.
 
 Two ways to run it (Python 3.9+, standard library only):
 
@@ -35,7 +35,7 @@ from urllib.parse import urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(HERE, "pc_voice_bridge.log")
 
-ap = argparse.ArgumentParser(description="PC Voice bridge")
+ap = argparse.ArgumentParser(description="RABA TalkPC bridge")
 ap.add_argument("--mode", choices=["claude", "command"], default=os.environ.get("PCVOICE_MODE", "claude"))
 ap.add_argument("--cmd", default=os.environ.get("PCVOICE_CMD", ""), help='command mode: e.g. "gemini -y -p"')
 ap.add_argument("--port", type=int, default=int(os.environ.get("PCVOICE_PORT", "8790")))

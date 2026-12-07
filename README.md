@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/icon/icon_512.png" width="140" alt="PC Voice icon"></p>
+<p align="center"><img src="docs/icon/icon_512.png" width="140" alt="RABA TalkPC icon"></p>
 
-# PC Voice — 밖에서도 PC 클로드와 음성대화하기
+# 라바 톡PC (RABA TalkPC) — 밖에서도 PC 클로드와 음성대화하기
 
 폰으로 AI 비서와 **사람처럼 자연스럽게 말로 대화**하고, 필요할 때는 **집 PC의 AI 에이전트가 실제 일**(파일 찾기·고치기·프로그램 실행·작업 확인)까지 하게 만드는 오픈소스 앱입니다.
 
@@ -18,7 +18,7 @@
 |---|---|---|---|
 | Gemini Live 혼자 | ⭕ 빠르고 자연스러움 | ❌ | ❌ (대화 끄면 잊음) |
 | Claude Code / Gemini CLI 혼자 | ❌ (실시간 음성 없음) | ⭕ | ⭕ (프로젝트·메모리) |
-| **PC Voice (둘을 연결)** | ⭕ | ⭕ | ⭕ |
+| **라바 톡PC (둘을 연결)** | ⭕ | ⭕ | ⭕ |
 
 평소 대화·상식 질문은 Gemini가 바로 답하고, PC가 필요한 말(「어제 만든 파일 어디 있어?」, 「빌드 다시 돌려 줘」)이 나오면 Gemini가 `ask_pc` 도구로 PC 에이전트에게 일을 넘긴 뒤, 받은 결과를 자기 목소리로 들려줍니다.
 
@@ -76,7 +76,7 @@
 > - **왜 필요:** PC 다리는 "말 한마디로 PC에 일을 시키는 문"입니다. 회사·카페 와이파이처럼 같은 망에 남이 있을 때, 암호가 없으면 남이 내 PC에 명령을 보낼 수도 있습니다. 암호가 맞는 요청만 받도록 막아 줍니다.
 > - **어디에 넣나 (두 곳, 똑같이):**
 >   1. **PC:** PC 다리 설정의 `PCVOICE_TOKEN` (`.mcp.json` 또는 `start_gemini_cli.bat`)
->   2. **폰:** PC Voice 앱 설정의 「PC 암호 (토큰)」 칸
+>   2. **폰:** 라바 톡PC 앱 설정의 「PC 암호 (토큰)」 칸
 > - 두 곳이 다르면 앱이 「PC 암호(토큰)가 맞지 않습니다」라고 알려 줍니다.
 
 ---
@@ -93,7 +93,7 @@
 3. **PC의 작업 표시줄 Tailscale 아이콘**을 눌러 PC 주소(`100.x.x.x`)를 확인해 둡니다.
 
 ### 3단계 — 이 저장소 받기
-**PC에서** 오른쪽 위 초록색 「Code」 → 「Download ZIP」으로 받아 압축을 풉니다. 예: `C:\pc-voice-agent`
+**PC에서** 오른쪽 위 초록색 「Code」 → 「Download ZIP」으로 받아 압축을 풉니다. 예: `C:\raba-talkpc`
 (git을 쓰면 `git clone` 해도 됩니다.)
 
 ### 4단계 — PC 다리 켜기 (둘 중 하나)
@@ -131,8 +131,8 @@ New-NetFirewallRule -DisplayName PCVoice8790 -Direction Inbound -Protocol TCP -L
 공유기 포트포워딩은 **하지 않습니다.** Tailscale로 연결된 내 기기만 들어올 수 있습니다.
 
 ### 6단계 — 폰에 앱 설치
-- **쉬운 방법:** **폰의 브라우저에서** 아래 링크를 열어 `pc_voice.apk`를 받아 설치합니다.
-  👉 https://github.com/Lucas-2082/pc-voice-agent/raw/main/release/pc_voice.apk
+- **쉬운 방법:** **폰의 브라우저에서** 아래 링크를 열어 `raba_talkpc.apk`를 받아 설치합니다.
+  👉 https://github.com/Lucas-2082/raba-talkpc/raw/main/release/raba_talkpc.apk
   (출처를 알 수 없는 앱 설치 허용이 필요할 수 있습니다.) 이 APK에는 아무 키도 들어 있지 않습니다.
 - **직접 빌드:** Flutter를 설치한 PC에서
   ```
@@ -143,7 +143,7 @@ New-NetFirewallRule -DisplayName PCVoice8790 -Direction Inbound -Protocol TCP -L
   `app/build/app/outputs/flutter-apk/app-release.apk`가 만들어집니다.
 
 ### 7단계 — 앱 설정
-**폰의 PC Voice 앱에서** 처음 열면 설정 화면이 나옵니다:
+**폰의 라바 톡PC 앱에서** 처음 열면 설정 화면이 나옵니다:
 
 | 칸 | 넣을 것 |
 |---|---|
@@ -214,11 +214,11 @@ MIT
 
 ## English summary
 
-**PC Voice** lets you talk to Gemini Live by voice from your Android phone, anywhere, and hand real work to an AI agent on your home PC (Claude Code or Gemini CLI).
+**RABA TalkPC** lets you talk to Gemini Live by voice from your Android phone, anywhere, and hand real work to an AI agent on your home PC (Claude Code or Gemini CLI).
 
 - Phone app (Flutter, `app/`) streams mic audio to Gemini Live and plays its voice. Gemini gets an `ask_pc` tool.
 - When the conversation needs the PC, the app sends the request over Tailscale to `bridge/pc_voice_bridge.py` (stdlib-only Python, port 8790, bearer-token + private/Tailscale-IP only).
 - **Claude Code mode:** the bridge is an MCP *channel* server; requests appear in your running Claude Code session (`claude --dangerously-load-development-channels server:pc_voice`) and Claude answers with the `reply` tool.
 - **Command mode:** `python pc_voice_bridge.py --mode command --cmd "gemini -y -p"` runs any CLI agent per request.
-- Setup: Gemini API key → Tailscale on PC & phone → start the bridge with your own `PCVOICE_TOKEN` → allow TCP 8790 from 100.64.0.0/10 in the firewall → install the APK (`release/pc_voice.apk`) → enter key, PC address and token in the app settings.
+- Setup: Gemini API key → Tailscale on PC & phone → start the bridge with your own `PCVOICE_TOKEN` → allow TCP 8790 from 100.64.0.0/10 in the firewall → install the APK (`release/raba_talkpc.apk`) → enter key, PC address and token in the app settings.
 - Say "<assistant name> 끝" / "대화 끝" or tap the small quit button to stop talking, turn Tailscale off and close the app.

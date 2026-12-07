@@ -2,7 +2,7 @@
   "mcpServers": {
     "pc_voice": {
       "command": "python",
-      "args": ["C:/pc-voice-agent/bridge/pc_voice_bridge.py"],
+      "args": ["C:/raba-talkpc/bridge/pc_voice_bridge.py"],
       "env": {
         "PCVOICE_TOKEN": "여기에-12자-이상-나만의-암호",
         "PCVOICE_CONTEXT_FILE": ""
