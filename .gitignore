@@ -1,0 +1,13 @@
+# bridge runtime files
+bridge/*.log
+__pycache__/
+*.pyc
+# built apps
+*.apk
+*.aab
+# never commit secrets
+.env
+*.keystore
+*.jks
+key.properties
+app/android/build/
