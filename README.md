@@ -60,6 +60,27 @@
 
 ---
 
+## 처음 보는 말 쉽게 알기
+
+| 말 | 쉽게 말하면 | 어디에 넣나 |
+|---|---|---|
+| **Gemini API 키** | 구글 AI 목소리(Gemini)를 쓰기 위한 **열쇠**. 남에게 보이면 남이 내 사용량을 씁니다. | 폰 앱 설정 「Gemini API 키」 |
+| **Tailscale** | 내 폰과 내 PC만 연결되는 **무료 비밀 통로**(VPN). 집 밖에서도 PC에 닿게 해 줍니다. | PC·폰에 앱 설치 후 같은 계정 로그인 |
+| **PC 주소** | Tailscale이 PC에 붙여 준 주소(`100.`으로 시작) + `:8790` | 폰 앱 설정 「PC 주소」 |
+| **PC 다리** | 폰의 부탁을 받아 PC의 AI에게 전해 주는 작은 프로그램 (`bridge/pc_voice_bridge.py`) | PC에서 켜 둠 |
+| **PC 암호 (토큰)** | 아래 상자 참고 | PC 다리 + 폰 앱, **두 곳에 똑같이** |
+| **PC 에이전트** | PC에서 실제로 일하는 AI. Claude Code 또는 Gemini CLI | PC에 설치 |
+
+> ### 🔑 PC 암호(토큰)란?
+> - **무엇:** 내가 정하는 비밀 글자입니다. 12자 이상 아무 글자나 됩니다. 예: `blue-river-2026-xk`
+> - **왜 필요:** PC 다리는 "말 한마디로 PC에 일을 시키는 문"입니다. 회사·카페 와이파이처럼 같은 망에 남이 있을 때, 암호가 없으면 남이 내 PC에 명령을 보낼 수도 있습니다. 암호가 맞는 요청만 받도록 막아 줍니다.
+> - **어디에 넣나 (두 곳, 똑같이):**
+>   1. **PC:** PC 다리 설정의 `PCVOICE_TOKEN` (`.mcp.json` 또는 `start_gemini_cli.bat`)
+>   2. **폰:** PC Voice 앱 설정의 「PC 암호 (토큰)」 칸
+> - 두 곳이 다르면 앱이 「PC 암호(토큰)가 맞지 않습니다」라고 알려 줍니다.
+
+---
+
 ## 설치 순서
 
 ### 1단계 — Gemini API 키 받기
@@ -137,7 +158,9 @@ New-NetFirewallRule -DisplayName PCVoice8790 -Direction Inbound -Protocol TCP -L
 
 오른쪽 위 「저장」을 누르면 끝입니다.
 
-<img src="docs/shots/01_settings_empty.png" width="260" alt="설정 화면">
+<img src="docs/shots/01_settings_empty.png" width="260" alt="설정 화면 1"> <img src="docs/shots/02_settings_bottom.png" width="260" alt="설정 화면 2">
+
+설정 화면의 칸마다 아래에 무엇을 넣는지 설명이 붙어 있습니다.
 
 ---
 

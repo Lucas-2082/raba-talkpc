@@ -412,14 +412,15 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _showKey = false;
 
   Widget _field(String label, String value, ValueChanged<String> on,
-      {String? hint, bool secret = false, int lines = 1}) {
+      {String? hint, String? help, bool secret = false, int lines = 1}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: TextFormField(
         initialValue: value,
         obscureText: secret && !_showKey,
         maxLines: secret ? 1 : lines,
-        decoration: InputDecoration(labelText: label, hintText: hint, border: const OutlineInputBorder()),
+        decoration: InputDecoration(
+            labelText: label, hintText: hint, helperText: help, helperMaxLines: 3, border: const OutlineInputBorder()),
         onChanged: on,
       ),
     );
@@ -440,19 +441,22 @@ class _SettingsPageState extends State<SettingsPage> {
       body: SafeArea(
         child: ListView(padding: const EdgeInsets.all(16), children: [
           _field('Gemini API 키 (필수)', s.geminiKey, (v) => s.geminiKey = v,
-              hint: 'aistudio.google.com 에서 받은 키', secret: true),
+              hint: 'aistudio.google.com 에서 받은 키',
+              help: '대화하는 목소리(Gemini)를 쓰기 위한 열쇠. 남에게 보여 주지 마세요.', secret: true),
           CheckboxListTile(
               value: _showKey,
               onChanged: (v) => setState(() => _showKey = v ?? false),
               title: const Text('키 보이기'),
               contentPadding: EdgeInsets.zero),
-          _field('PC 주소', s.pcUrl, (v) => s.pcUrl = v, hint: 'http://100.x.x.x:8790 (비우면 대화만)'),
-          _field('PC 암호 (토큰)', s.pcToken, (v) => s.pcToken = v, hint: 'PC 다리를 켤 때 정한 암호', secret: true),
-          _field('비서 이름', s.name, (v) => s.name = v, hint: '「○○야 끝」으로 종료'),
-          _field('내 호칭', s.userName, (v) => s.userName = v, hint: '예: 지민님'),
-          _field('추가 지침 (선택)', s.persona, (v) => s.persona = v, hint: '비서에게 알려 둘 것', lines: 3),
-          _field('모델', s.model, (v) => s.model = v),
-          _field('언어 코드', s.language, (v) => s.language = v, hint: 'ko-KR, en-US …'),
+          _field('PC 주소', s.pcUrl, (v) => s.pcUrl = v, hint: 'http://100.x.x.x:8790',
+              help: 'PC의 Tailscale 주소 + :8790. 비워 두면 PC 일 없이 대화만 합니다.'),
+          _field('PC 암호 (토큰)', s.pcToken, (v) => s.pcToken = v, hint: '예: blue-river-2026-xk',
+              help: '남이 내 PC에 일을 시키지 못하게 막는 암호. PC 다리(PCVOICE_TOKEN)에 넣은 것과 똑같이 넣으세요.', secret: true),
+          _field('비서 이름', s.name, (v) => s.name = v, help: '「○○야 끝」이라고 말하면 앱이 꺼집니다.'),
+          _field('내 호칭', s.userName, (v) => s.userName = v, hint: '예: 지민님', help: '비서가 나를 부를 때 쓰는 말.'),
+          _field('추가 지침 (선택)', s.persona, (v) => s.persona = v, hint: '예: 나는 디자이너다. 답은 존댓말로.', help: '비서가 늘 알고 있으면 좋은 것 (선택).', lines: 3),
+          _field('모델', s.model, (v) => s.model = v, help: '보통은 그대로 두세요.'),
+          _field('언어 코드', s.language, (v) => s.language = v, hint: 'ko-KR, en-US …', help: '비서가 말할 언어. 한국어는 ko-KR.'),
           SwitchListTile(
               value: s.autoStart,
               onChanged: (v) => setState(() => s.autoStart = v),
