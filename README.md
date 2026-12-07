@@ -110,7 +110,9 @@ New-NetFirewallRule -DisplayName PCVoice8790 -Direction Inbound -Protocol TCP -L
 공유기 포트포워딩은 **하지 않습니다.** Tailscale로 연결된 내 기기만 들어올 수 있습니다.
 
 ### 6단계 — 폰에 앱 설치
-- **쉬운 방법:** 이 저장소의 **Releases**에서 `pc_voice.apk`를 폰으로 받아 설치합니다. (출처를 알 수 없는 앱 설치 허용이 필요할 수 있습니다.) 이 APK에는 아무 키도 들어 있지 않습니다.
+- **쉬운 방법:** **폰의 브라우저에서** 아래 링크를 열어 `pc_voice.apk`를 받아 설치합니다.
+  👉 https://github.com/Lucas-2082/pc-voice-agent/raw/main/release/pc_voice.apk
+  (출처를 알 수 없는 앱 설치 허용이 필요할 수 있습니다.) 이 APK에는 아무 키도 들어 있지 않습니다.
 - **직접 빌드:** Flutter를 설치한 PC에서
   ```
   cd app
@@ -195,5 +197,5 @@ MIT
 - When the conversation needs the PC, the app sends the request over Tailscale to `bridge/pc_voice_bridge.py` (stdlib-only Python, port 8790, bearer-token + private/Tailscale-IP only).
 - **Claude Code mode:** the bridge is an MCP *channel* server; requests appear in your running Claude Code session (`claude --dangerously-load-development-channels server:pc_voice`) and Claude answers with the `reply` tool.
 - **Command mode:** `python pc_voice_bridge.py --mode command --cmd "gemini -y -p"` runs any CLI agent per request.
-- Setup: Gemini API key → Tailscale on PC & phone → start the bridge with your own `PCVOICE_TOKEN` → allow TCP 8790 from 100.64.0.0/10 in the firewall → install the APK (Releases) → enter key, PC address and token in the app settings.
+- Setup: Gemini API key → Tailscale on PC & phone → start the bridge with your own `PCVOICE_TOKEN` → allow TCP 8790 from 100.64.0.0/10 in the firewall → install the APK (`release/pc_voice.apk`) → enter key, PC address and token in the app settings.
 - Say "<assistant name> 끝" / "대화 끝" or tap the small quit button to stop talking, turn Tailscale off and close the app.
